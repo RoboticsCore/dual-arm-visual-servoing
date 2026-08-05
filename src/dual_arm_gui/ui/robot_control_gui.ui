@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>RobotControlGUI</class>
+ <widget class="QMainWindow" name="RobotControlGUI">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>709</width>
+    <height>301</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>RobotControlGUI</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="styleSheet">
+    <string notr="true">QWidget#centralwidget {
+    background-color: #F4F6F8;
+}
+
+QPushButton {
+    border: none;
+    color: #FFFFFF;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 10px 18px;
+    min-height: 34px;
+}
+
+QPushButton:disabled {
+    background-color: #D3D8DE;
+    color: #9AA4AF;
+}</string>
+   </property>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing">
+     <number>15</number>
+    </property>
+    <property name="leftMargin">
+     <number>18</number>
+    </property>
+    <property name="topMargin">
+     <number>18</number>
+    </property>
+    <property name="rightMargin">
+     <number>18</number>
+    </property>
+    <property name="bottomMargin">
+     <number>18</number>
+    </property>
+    <item>
+     <layout class="QGridLayout" name="gridLayout">
+      <property name="spacing">
+       <number>15</number>
+      </property>
+      <item row="4" column="0">
+       <widget class="QPushButton" name="reset_ur5_btn">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>45</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QPushButton {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD2DA;
+    color: #46505E;
+}
+
+QPushButton:hover {
+    background-color: #F0F2F5;
+    border: 1px solid #AEB7C2;
+}
+
+QPushButton:pressed {
+    background-color: #E4E8ED;
+}
+
+QPushButton:checked {
+    background-color: #46505E;
+    border: 1px solid #46505E;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <property name="text">
+         <string>RESET UR5</string>
+        </property>
+        <property name="checkable">
+         <bool>false</bool>
+        </property>
+        <property name="checked">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="1">
+       <widget class="QPushButton" name="reset_fr3_btn">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>45</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QPushButton {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD2DA;
+    color: #46505E;
+}
+
+QPushButton:hover {
+    background-color: #F0F2F5;
+    border: 1px solid #AEB7C2;
+}
+
+QPushButton:pressed {
+    background-color: #E4E8ED;
+}
+
+QPushButton:checked {
+    background-color: #46505E;
+    border: 1px solid #46505E;
+    color: #FFFFFF;
+}</string>
+        </property>
+        <property name="text">
+         <string>RESET FR3</string>
+        </property>
+        <property name="checkable">
+         <bool>false</bool>
+        </property>
+        <property name="checked">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="0" colspan="2">
+       <widget class="QPushButton" name="pick_drop_btn">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>45</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QPushButton {
+    background-color: #2C3543;
+}
+
+QPushButton:hover {
+    background-color: #3A4557;
+}
+
+QPushButton:pressed {
+    background-color: #222A35;
+}
+
+QPushButton:checked {
+    background-color: #B3423C;
+}
+
+QPushButton:checked:hover {
+    background-color: #C24C46;
+}
+
+QPushButton:checked:pressed {
+    background-color: #9C3833;
+}</string>
+        </property>
+        <property name="text">
+         <string>PICK OBJECT</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="checked">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0" colspan="2">
+       <widget class="QPushButton" name="trajectory_btn">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>45</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QPushButton {
+    background-color: #2C3543;
+}
+
+QPushButton:hover {
+    background-color: #3A4557;
+}
+
+QPushButton:pressed {
+    background-color: #222A35;
+}
+
+QPushButton:checked {
+    background-color: #B3423C;
+}
+
+QPushButton:checked:hover {
+    background-color: #C24C46;
+}
+
+QPushButton:checked:pressed {
+    background-color: #9C3833;
+}</string>
+        </property>
+        <property name="text">
+         <string>START TRAJECTORY</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="checked">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="0" colspan="2">
+       <widget class="QPushButton" name="servoing_btn">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>45</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QPushButton {
+    background-color: #2C3543;
+}
+
+QPushButton:hover {
+    background-color: #3A4557;
+}
+
+QPushButton:pressed {
+    background-color: #222A35;
+}
+
+QPushButton:checked {
+    background-color: #B3423C;
+}
+
+QPushButton:checked:hover {
+    background-color: #C24C46;
+}
+
+QPushButton:checked:pressed {
+    background-color: #9C3833;
+}</string>
+        </property>
+        <property name="text">
+         <string>START VISUAL SERVOING</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="checked">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

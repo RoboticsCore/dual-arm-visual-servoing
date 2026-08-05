@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro">
+  <!--
+    ros2_control definition for the arm + gripper. Single source of truth:
+    used by RViz, Gazebo and MoveIt alike.
+
+    The `sim` flag picks the hardware plugin:
+      sim=false -> mock_components/GenericSystem  (no physics; commands are
+                   echoed straight back as state. Good for RViz and MoveIt demo.)
+      sim=true  -> gz_ros2_control/GazeboSimSystem (Gazebo Harmonic physics)
+
+    The five gripper mimic joints are declared here, not just in gripper.xacro.
+    Gazebo's physics engine ignores URDF <mimic> tags; gz_ros2_control is what
+    actually enforces them, and it only does so for joints listed in this block
+    with mimic/multiplier params. Omit them and the fingers fall limp in sim.
+  -->
+  <xacro:macro name="ur5_control" params="name sim initial_positions_file">
+    <xacro:property name="initial_positions" value="${xacro.load_yaml(initial_positions_file)['initial_positions']}"/>
+
+    <ros2_control name="${name}" type="system">
+
+      <hardware>
+        <xacro:if value="${sim}">
+          <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+        </xacro:if>
+        <xacro:unless value="${sim}">
+          <plugin>mock_components/GenericSystem</plugin>
+        </xacro:unless>
+      </hardware>
+
+      <!-- arm: 6 DOF, position-commanded by joint_trajectory_controller -->
+      <xacro:macro name="arm_joint" params="joint_name">
+        <joint name="${joint_name}">
+          <command_interface name="position"/>
+          <state_interface name="position">
+            <param name="initial_value">${initial_positions[joint_name]}</param>
+          </state_interface>
+          <state_interface name="velocity"/>
+          <state_interface name="effort"/>
+        </joint>
+      </xacro:macro>
+
+      <xacro:arm_joint joint_name="shoulder_pan_joint"/>
+      <xacro:arm_joint joint_name="shoulder_lift_joint"/>
+      <xacro:arm_joint joint_name="elbow_joint"/>
+      <xacro:arm_joint joint_name="wrist_1_joint"/>
+      <xacro:arm_joint joint_name="wrist_2_joint"/>
+      <xacro:arm_joint joint_name="wrist_3_joint"/>
+
+      <!-- gripper: the one actuated joint. The other five follow it as mimics. -->
+      <joint name="robotiq_85_left_knuckle_joint">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">${initial_positions['robotiq_85_left_knuckle_joint']}</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="effort"/>
+      </joint>
+
+      <!-- gripper: the five passive joints that follow the knuckle.
+
+           State interfaces only. ros2_control picks the mimic relationship up
+           from the <mimic> tags in gripper.xacro on its own, and it rejects any
+           mimic joint that also declares a command_interface ("Activated mimic
+           joints cannot have command interfaces"), since they are driven by
+           their leader rather than commanded. Listing them here is what makes
+           gz_ros2_control enforce the coupling in physics; Gazebo ignores URDF
+           <mimic> tags otherwise and the fingers go limp.
+
+           Only Gazebo needs these: mock_components has no physics to correct. -->
+      <xacro:if value="${sim}">
+        <xacro:macro name="mimic_joint" params="joint_name">
+          <joint name="${joint_name}">
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+            <state_interface name="effort"/>
+          </joint>
+        </xacro:macro>
+
+        <xacro:mimic_joint joint_name="robotiq_85_right_knuckle_joint"/>
+        <xacro:mimic_joint joint_name="robotiq_85_left_inner_knuckle_joint"/>
+        <xacro:mimic_joint joint_name="robotiq_85_right_inner_knuckle_joint"/>
+        <xacro:mimic_joint joint_name="robotiq_85_left_finger_tip_joint"/>
+        <xacro:mimic_joint joint_name="robotiq_85_right_finger_tip_joint"/>
+      </xacro:if>
+
+    </ros2_control>
+  </xacro:macro>
+</robot>

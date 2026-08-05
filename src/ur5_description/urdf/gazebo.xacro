@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro">
+
+  <xacro:macro name="gazebo_sim" params="controllers_file">
+
+    <gazebo>
+      <plugin filename="gz_ros2_control-system"
+              name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>${controllers_file}</parameters>
+        <ros>
+          <namespace>/ur5</namespace>
+        </ros>
+      </plugin>
+    </gazebo>
+
+    <gazebo>
+      <plugin filename="gz-sim-detachable-joint-system"
+              name="gz::sim::systems::DetachableJoint">
+        <parent_link>robotiq_85_left_finger_tip_link</parent_link>
+        <child_model>cube</child_model>
+        <child_link>cube_link</child_link>
+        <attach_topic>/cube/attach</attach_topic>
+        <detach_topic>/cube/detach</detach_topic>
+      </plugin>
+    </gazebo>
+
+    <xacro:macro name="fingertip_friction" params="link_name">
+      <gazebo reference="${link_name}">
+        <mu1>10.0</mu1>
+        <mu2>10.0</mu2>
+        <kp>1000000000.0</kp>
+        <kd>1000.0</kd>
+        <minDepth>0.0</minDepth>
+        <maxVel>0.0</maxVel>
+      </gazebo>
+    </xacro:macro>
+
+    <xacro:fingertip_friction link_name="robotiq_85_left_finger_tip_link"/>
+    <xacro:fingertip_friction link_name="robotiq_85_right_finger_tip_link"/>
+
+  </xacro:macro>
+</robot>

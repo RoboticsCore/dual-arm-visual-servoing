@@ -1,0 +1,23 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: ur5_description
+    relative_path: urdf/ur5.urdf.xacro
+  srdf:
+    relative_path: config/UR5.srdf
+  package_settings:
+    author_name: Darsh
+    author_email: darshkthakkar@gmail.com
+    generated_timestamp: 1783927201
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position

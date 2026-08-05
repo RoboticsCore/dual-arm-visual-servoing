@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+
+<launch>
+    <node pkg="ros_gz_sim" exec="create" args="-file $(find-pkg-share dual_arm_sim_bringup)/models/aruco_cube/model.sdf -name cube -x -0.83 -y -0.13 -z 0.8100 -Y 3.1415"/>
+</launch>

@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: franka_description
+    relative_path: robots/fr3/fr3.urdf.xacro
+  srdf:
+    relative_path: config/fr3.srdf
+  package_settings:
+    author_name: Darsh K Thakkar
+    author_email: darshkthakkar@gmail.com
+    generated_timestamp: 1784204472

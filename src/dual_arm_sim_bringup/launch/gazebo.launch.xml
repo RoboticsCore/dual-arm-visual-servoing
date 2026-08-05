@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+
+<launch>
+
+  <arg name="world" default="$(find-pkg-share dual_arm_sim_bringup)/worlds/my_world.sdf"/>
+  <let name="gazebo_config_path" value="$(find-pkg-share dual_arm_sim_bringup)/config/gazebo_bridge.yaml" />
+
+  <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
+    <arg name="gz_args" value="$(var world) -r"/>
+  </include>
+
+  <node pkg="ros_gz_bridge" exec="parameter_bridge">
+        <param name="config_file" value="$(var gazebo_config_path)"/>
+  </node>
+
+</launch>

@@ -1,0 +1,27 @@
+# Request
+
+# Current joint angles [rad]
+float64[7] joint_positions
+
+# Desired Cartesian linear velocity [m/s]
+float64 vx
+float64 vy
+float64 vz
+
+# Desired Cartesian angular velocity [rad/s]
+float64 wx
+float64 wy
+float64 wz
+
+---
+
+# Response
+
+# Calculated joint velocities [rad/s]
+float64[7] joint_velocities
+
+# Whether DIK calculation succeeded
+bool success
+
+# Error/status information
+string message

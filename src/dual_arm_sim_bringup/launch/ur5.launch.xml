@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+
+<launch>
+
+    <!-- Arguments -->
+    <arg name="namespace" default="ur5"/>
+    <arg name="robot_name" default="UR5"/>
+
+    <group>
+        <push_ros_namespace namespace="$(var namespace)"/>
+
+        <let name="robot_description"
+             value="$(command 'xacro $(find-pkg-share ur5_description)/urdf/ur5.urdf.xacro sim:=true')"/>
+
+        <node pkg="robot_state_publisher" exec="robot_state_publisher">
+            <param name="robot_description" type="str" value="$(var robot_description)"/>
+            <param name="use_sim_time" value="true"/>
+        </node>
+
+        <node
+            pkg="ros_gz_sim"
+            exec="create"
+            args="-topic robot_description -name $(var robot_name)"/>
+
+        <node
+            pkg="controller_manager"
+            exec="spawner"
+            args="joint_state_broadcaster
+                  -c /$(var namespace)/controller_manager
+                  --controller-manager-timeout 60
+                  --switch-timeout 60"/>
+
+        <node
+            pkg="controller_manager"
+            exec="spawner"
+            args="arm_controller gripper_controller
+                  -c /$(var namespace)/controller_manager
+                  --controller-manager-timeout 60
+                  --switch-timeout 60"/>
+
+    </group>
+
+</launch>

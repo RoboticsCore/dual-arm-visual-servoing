@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="UR5">
+  <!--
+    TOP-LEVEL ROBOT. This is the file you load; everything else is a macro
+    library included from here.
+
+      arm.xacro        UR5 arm links + joints        (params from config/*.yaml)
+      coupler.xacro    adapter plate, tool0 -> gripper
+      gripper.xacro    Robotiq 2F-85 links + joints
+      control.xacro    ros2_control block            (mock or Gazebo)
+      gazebo.xacro     Gazebo plugin + friction      (only when sim:=true)
+
+    Assembly: world -> base_link -> ... -> tool0 -> coupler -> gripper.
+
+    Usage:
+      xacro ur5.urdf.xacro                 mock hardware (RViz, MoveIt demo)
+      xacro ur5.urdf.xacro sim:=true       Gazebo physics
+  -->
+
+  <!-- true: drive the robot with Gazebo physics. false: mock hardware. -->
+  <xacro:arg name="sim" default="false"/>
+  <xacro:arg name="initial_positions_file" default="$(find ur5_description)/config/initial_positions.yaml"/>
+  <xacro:arg name="controllers_file" default="$(find ur5_description)/config/controllers.yaml"/>
+
+  <!-- Meshes are referenced as package://ur5_description/... everywhere. RViz
+       and MoveIt resolve that natively; Gazebo needs the package's share dir on
+       GZ_SIM_RESOURCE_PATH, which gazebo.launch.xml sets for the whole sim. -->
+
+  <xacro:include filename="$(find ur5_description)/urdf/arm.xacro"/>
+  <xacro:include filename="$(find ur5_description)/urdf/coupler.xacro"/>
+  <xacro:include filename="$(find ur5_description)/urdf/gripper.xacro"/>
+  <xacro:include filename="$(find ur5_description)/urdf/control.xacro"/>
+  <xacro:include filename="$(find ur5_description)/urdf/gazebo.xacro"/>
+
+  <link name="world"/>
+
+  <xacro:ur_robot
+    name="UR5"
+    tf_prefix=""
+    parent="world"
+    joint_limits_parameters_file="$(find ur5_description)/config/joint_limits.yaml"
+    kinematics_parameters_file="$(find ur5_description)/config/default_kinematics.yaml"
+    physical_parameters_file="$(find ur5_description)/config/physical_parameters.yaml"
+    visual_parameters_file="$(find ur5_description)/config/visual_parameters.yaml"
+    safety_limits="false"
+    safety_pos_margin="0.15"
+    safety_k_position="20"
+    force_abs_paths="false">
+    <origin xyz="-0.4894 -0.5058 0.775" rpy="0 0 3.1415"/>
+  </xacro:ur_robot>
+
+  <xacro:coupler prefix="" parent="tool0" child="gripper_mount_link" rotation="0"/>
+
+  <xacro:gripper prefix="" parent="gripper_mount_link">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:gripper>
+
+  <xacro:ur5_control
+    name="UR5System"
+    sim="$(arg sim)"
+    initial_positions_file="$(arg initial_positions_file)"/>
+
+  <xacro:if value="$(arg sim)">
+    <xacro:gazebo_sim controllers_file="$(arg controllers_file)"/>
+  </xacro:if>
+
+</robot>
